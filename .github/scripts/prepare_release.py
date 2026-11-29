@@ -24,8 +24,8 @@ replacements = [
      '        download_url = str(architecture_info.get("url") or manifest.get("url", "")).strip()'),
     ('    login.geometry("360x285")', '    login.geometry("360x305")'),
     ('    _lw, _lh = 360, 285', '    _lw, _lh = 360, 305'),
-    ('             font=(default_font, 9, "bold")).pack(pady=(0, 9))',
-     '             font=(default_font, 9, "bold")).pack(pady=(0, 5))\n'
+    ('             bg="#eef3fa", fg="#53657d", font=(default_font, 9, "bold")).pack(pady=(0, 9))',
+     '             bg="#eef3fa", fg="#53657d", font=(default_font, 9, "bold")).pack(pady=(0, 5))\n'
      '    tk.Label(login, text=f"نسخه برنامه: {APP_VERSION}",\n'
      '             bg="#eef3fa", fg="#355b85", font=(default_font, 8, "bold")).pack(pady=(0, 5))')
 ]
