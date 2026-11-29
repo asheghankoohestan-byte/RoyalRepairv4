@@ -12,6 +12,7 @@ on:
       - main
     paths:
       - ".github/workflows/build-windows-exe.yml"
+      - ".github/scripts/prepare_release.py"
 
 permissions:
   contents: write
