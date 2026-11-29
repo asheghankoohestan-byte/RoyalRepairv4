@@ -1,25 +1,21 @@
 {
+  "update_version": "5.0.4",
+  "architectures": {
+    "x86": {
+      "file": "RoyalRepairShop-x86.exe",
+      "url": "https://github.com/asheghankoohestan-byte/RoyalRepairv4/releases/download/v5.0.4/RoyalRepairShop-x86.exe",
+      "sha256": "92e343f9dd4aaf59c13287ec036ac969c93d50e290fe474918090b4991a7df7d"
+    },
+    "x64": {
+      "file": "RoyalRepairShop-x64.exe",
+      "url": "https://github.com/asheghankoohestan-byte/RoyalRepairv4/releases/download/v5.0.4/RoyalRepairShop-x64.exe",
+      "sha256": "1a3b2d9c39d5b04c245228fd988f8796eb53b56efece5a354f84932271912f14"
+    }
+  },
   "changelog": [
     "به‌روزرسانی خودکار اصلاح شد و فایل مناسب معماری ویندوز انتخاب می‌شود.",
     "نسخه‌های ۳۲ و ۶۴ بیتی به‌صورت جداگانه منتشر می‌شوند.",
     "پیش از جایگزینی برنامه، از پایگاه داده با تاریخ شمسی پشتیبان تهیه می‌شود."
   ],
-  "architectures": {
-    "x86": {
-      "sha256": "164e626cb43c31609903a1bf702de30c0cb0be769f2090afa1cf700c2735e269",
-      "url": "https://github.com/asheghankoohestan-byte/RoyalRepairv4/releases/download/v5.0.4/RoyalRepairShop-x86.exe",
-      "file": "RoyalRepairShop-x86.exe"
-    },
-    "x64": {
-      "sha256": "610313a14d03b826657b9c1c277ee178847a1a22331ebee2d2d5526576cfc60a",
-      "url": "https://github.com/asheghankoohestan-byte/RoyalRepairv4/releases/download/v5.0.4/RoyalRepairShop-x64.exe",
-      "file": "RoyalRepairShop-x64.exe"
-    }
-  },
-  "update_version": "5.0.4",
-  "display_version": "5.0.4",
-  "version": "5.0.4",
-  "file": "RoyalRepairShop-x64.exe",
-  "url": "https://github.com/asheghankoohestan-byte/RoyalRepairv4/releases/download/v5.0.4/RoyalRepairShop-x64.exe",
-  "sha256": "610313a14d03b826657b9c1c277ee178847a1a22331ebee2d2d5526576cfc60a"
+  "display_version": "5.0.4"
 }
