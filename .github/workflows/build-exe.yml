@@ -1,0 +1,42 @@
+name: Build RoyalRepairShop EXE
+
+on:
+  push:
+    paths:
+      - "RoyalRepairShop_DeviceReplacement_FIXED_UPDATER.py"
+      - ".github/workflows/build-exe.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up 32-bit Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: "x86"
+
+      - name: Verify 32-bit Python
+        shell: pwsh
+        run: |
+          python -c "import struct; print(struct.calcsize('P') * 8); assert struct.calcsize('P') * 8 == 32"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller requests pillow
+
+      - name: Build EXE
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name RoyalRepairShop_Windows_32-64 RoyalRepairShop_DeviceReplacement_FIXED_UPDATER.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoyalRepairShop-Windows-32-and-64-bit
+          path: dist/RoyalRepairShop_Windows_32-64.exe
+          if-no-files-found: error
