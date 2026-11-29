@@ -15,9 +15,9 @@ import webbrowser
 import html
 import shutil
 
-APP_VERSION = "0.2"  # نسخه‌ای که به کاربر نمایش داده می‌شود
-UPDATE_VERSION = "1.3.4"  # نسخه داخلی و پیوسته برای مقایسه آپدیت‌ها
-UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/asheghankoohestan-byte/royal-repair-shop/main/version.json?v=1.3.4"
+APP_VERSION = "5.0.5"  # نسخه‌ای که به کاربر نمایش داده می‌شود
+UPDATE_VERSION = "5.0.5"  # نسخه داخلی و پیوسته برای مقایسه آپدیت‌ها
+UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/asheghankoohestan-byte/RoyalRepairv4/main/version.json?v=5.0.5"
 BASE_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).parent
 DB = BASE_DIR / "tamirat.db"
 
@@ -218,9 +218,14 @@ def check_for_updates(show_current=True):
         latest_display = str(
             manifest.get("display_version") or manifest.get("version", "")
         ).strip()
-        filename = str(manifest.get("file", "")).strip()
-        expected_hash = str(manifest.get("sha256", "")).strip().lower()
-        download_url = str(manifest.get("url", "")).strip()
+        architectures = manifest.get("architectures", {})
+        architecture_key = "x64" if sys.maxsize > 2**32 else "x86"
+        architecture_info = architectures.get(architecture_key, {}) if isinstance(architectures, dict) else {}
+        if not isinstance(architecture_info, dict):
+            architecture_info = {}
+        filename = str(architecture_info.get("file") or manifest.get("file", "")).strip()
+        expected_hash = str(architecture_info.get("sha256") or manifest.get("sha256", "")).strip().lower()
+        download_url = str(architecture_info.get("url") or manifest.get("url", "")).strip()
         notes = manifest.get("changelog", [])
 
         if not latest_update or not latest_display or not filename or Path(filename).name != filename:
@@ -519,10 +524,10 @@ def show_login():
     """نمایش فرم ورود؛ پس از سه تلاش ناموفق، ورود برای ۱۵ دقیقه قفل می‌شود."""
     login = tk.Toplevel(root)
     login.title("ورود به مدیریت تعمیرگاه رویال")
-    login.geometry("360x285")
+    login.geometry("360x305")
     login.resizable(False, False)
     login.update_idletasks()
-    _lw, _lh = 360, 285
+    _lw, _lh = 360, 305
     _lx = max(0, (login.winfo_screenwidth() - _lw) // 2)
     _ly = max(0, (login.winfo_screenheight() - _lh) // 2)
     login.geometry(f"{_lw}x{_lh}+{_lx}+{_ly}")
@@ -534,7 +539,9 @@ def show_login():
     tk.Label(login, text="ROYAL REPAIR SHOP", bg="#eef3fa", fg="#18365c",
              font=("Segoe UI", 14, "bold")).pack(pady=(12, 2))
     tk.Label(login, text="ورود به سامانه مدیریت تعمیرگاه",
-             bg="#eef3fa", fg="#53657d", font=(default_font, 9, "bold")).pack(pady=(0, 9))
+             bg="#eef3fa", fg="#53657d", font=(default_font, 9, "bold")).pack(pady=(0, 5))
+    tk.Label(login, text=f"نسخه برنامه: {APP_VERSION}",
+             bg="#eef3fa", fg="#355b85", font=(default_font, 8, "bold")).pack(pady=(0, 5))
 
     panel = tk.Frame(login, bg="white", padx=17, pady=11,
                      highlightbackground="#d5deea", highlightthickness=1)
