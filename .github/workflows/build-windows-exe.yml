@@ -4,14 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "شماره نسخه انتشار، مانند 5.0.2"
+        description: "شماره نسخه انتشار"
         required: true
-        default: "5.0.4"
+        default: "5.0.5"
   push:
     branches:
       - main
     paths:
-      - "RoyalRepairShop_GoodsOut_Mashhad.py"
       - ".github/workflows/build-windows-exe.yml"
 
 permissions:
@@ -42,10 +41,13 @@ jobs:
       - name: Install PyInstaller
         run: python -m pip install --upgrade pip pyinstaller
 
+      - name: Prepare version 5.0.5 source
+        run: python .github/scripts/prepare_release.py
+
       - name: Build EXE
         shell: pwsh
         run: |
-          python -m PyInstaller --clean --noconfirm --onefile --windowed --name RoyalRepairShop RoyalRepairShop_GoodsOut_Mashhad.py
+          python -m PyInstaller --clean --noconfirm --onefile --windowed --name RoyalRepairShop RoyalRepairShop_DeviceReplacement.py
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Move-Item -Force dist/RoyalRepairShop.exe "dist/RoyalRepairShop-${{ matrix.arch }}.exe"
 
@@ -62,12 +64,15 @@ jobs:
     needs: build
     runs-on: windows-latest
     env:
-      RELEASE_VERSION: ${{ inputs.version || '5.0.4' }}
+      RELEASE_VERSION: ${{ inputs.version || '5.0.5' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Prepare source for release
+        run: python .github/scripts/prepare_release.py
 
       - name: Download both architectures
         uses: actions/download-artifact@v4
@@ -97,21 +102,21 @@ jobs:
               }
             }
             changelog = @(
-              "به‌روزرسانی خودکار اصلاح شد و فایل مناسب معماری ویندوز انتخاب می‌شود.",
-              "نسخه‌های ۳۲ و ۶۴ بیتی به‌صورت جداگانه منتشر می‌شوند.",
-              "پیش از جایگزینی برنامه، از پایگاه داده با تاریخ شمسی پشتیبان تهیه می‌شود."
+              "نسخه ۵.۰.۵ با نمایش شماره نسخه در صفحه ورود منتشر شد.",
+              "انتخاب فایل به‌روزرسانی متناسب با معماری ۳۲ یا ۶۴ بیتی انجام می‌شود.",
+              "پشتیبان‌گیری از پایگاه داده با تاریخ شمسی حفظ شده است."
             )
           }
           $manifest | ConvertTo-Json -Depth 8 | Set-Content -Path version.json -Encoding utf8
           Get-Content version.json
 
-      - name: Commit version manifest
+      - name: Commit source and update manifest
         shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add version.json
-          git commit -m "Publish updater manifest v$env:RELEASE_VERSION"
+          git add RoyalRepairShop_DeviceReplacement.py version.json
+          git commit -m "Publish RoyalRepairShop v$env:RELEASE_VERSION"
           git pull --rebase origin main
           git push
 
